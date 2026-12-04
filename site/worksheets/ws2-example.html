@@ -220,7 +220,7 @@ echo &quot;PHP version: &quot; . phpversion();</code></pre></div>
     </ul></div>
   </div>
   <p><code>index.html</code> เริ่มต้นที่ใช้ทดสอบทั้ง Live Server และข้อ 2.4 (ลองพิมพ์ <code>!</code> แล้วกด <kbd>Tab</kbd> ใน VS Code เพื่อสร้างโครงหน้าเร็ว ๆ ด้วย Emmet)</p>
-  <div class="code"><div class="bar"><span>โค้ด</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>&lt;!doctype html&gt;
+  <div class="code" data-file="my-website/index.html"><div class="bar"><span>my-website/index.html</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>&lt;!doctype html&gt;
 &lt;html lang=&quot;th&quot;&gt;
 &lt;head&gt;
   &lt;meta charset=&quot;utf-8&quot;&gt;
@@ -234,6 +234,89 @@ echo &quot;PHP version: &quot; . phpversion();</code></pre></div>
   &lt;script src=&quot;js/main.js&quot;&gt;&lt;/script&gt;
 &lt;/body&gt;
 &lt;/html&gt;</code></pre></div>
+  <h3>โค้ดเริ่มต้นของไฟล์อื่น ๆ</h3>
+  <p>สร้างไฟล์ตามชื่อที่แถบด้านบนของแต่ละกล่อง (ใน VS Code คลิกขวาที่โฟลเดอร์ › New File) แล้วกด <b>คัดลอก</b> ไปวาง และบันทึกด้วย <kbd>Ctrl</kbd>+<kbd>S</kbd> (macOS ใช้ <kbd>⌘</kbd>+<kbd>S</kbd>)</p>
+  <p><code>.gitignore</code> บอก Git ว่าไม่ต้องเก็บไฟล์ใดบ้าง ชื่อไฟล์ขึ้นต้นด้วยจุดและไม่มีนามสกุล</p>
+  <div class="code" data-file="my-website/.gitignore"><div class="bar"><span>my-website/.gitignore</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code># ไฟล์ที่เก็บรหัสผ่านหรือข้อมูลลับ ห้ามขึ้น Git
+.env
+wp-config.php
+
+# ไฟล์ที่ระบบปฏิบัติการสร้างเอง
+.DS_Store
+Thumbs.db
+
+# ไฟล์ log และไลบรารีที่ติดตั้งใหม่ได้
+*.log
+node_modules/</code></pre></div>
+  <p><code>css/style.css</code> สไตล์พื้นฐานที่ index.html เรียกใช้</p>
+  <div class="code" data-file="my-website/css/style.css"><div class="bar"><span>my-website/css/style.css</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>/* style.css — สไตล์หลักของทุกหน้า */
+:root {
+  --brand: #4338ca;
+  --text: #1f2937;
+  --bg: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: &quot;Sarabun&quot;, &quot;Noto Sans Thai&quot;, system-ui, sans-serif;
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 {
+  margin-top: 0;
+  color: var(--brand);
+}</code></pre></div>
+  <p><code>js/main.js</code> ใช้ตรวจว่า JavaScript เชื่อมกับหน้าเว็บแล้ว เปิดด้วย Live Server จะเห็นข้อความใต้หัวข้อ (ในข้อ 2.4 จะลบโค้ดนี้แล้วให้ AI ช่วยเขียนใหม่)</p>
+  <div class="code" data-file="my-website/js/main.js"><div class="bar"><span>my-website/js/main.js</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>// main.js — โค้ด JavaScript ของเว็บไซต์
+// ตรวจว่าไฟล์นี้เชื่อมกับ index.html แล้ว: กด F12 เปิดแท็บ Console จะเห็นข้อความนี้
+console.log(&quot;main.js โหลดแล้ว&quot;);
+
+const greeting = document.getElementById(&quot;greeting&quot;);
+if (greeting) {
+  greeting.textContent = &quot;ไฟล์ main.js ทำงานแล้ว&quot;;
+}</code></pre></div>
+  <div class="x-callout"><b>images/.gitkeep</b> เป็นไฟล์ว่าง ไม่ต้องพิมพ์อะไรลงไป สร้างตามขั้นตอน Git ด้านล่าง หรือสร้างใน VS Code ด้วย New File แล้วตั้งชื่อ <code>.gitkeep</code> ภายในโฟลเดอร์ images</div>
+  <p><code>includes/header.php</code> และ <code>includes/footer.php</code> ใช้ในบทที่ 7 สร้างไว้ตอนนี้ได้เลย ไฟล์ .php ต้องเปิดผ่าน <code>http://localhost/my-website/</code> เท่านั้น เปิดด้วย Live Server ไม่ได้</p>
+  <div class="code" data-file="my-website/includes/header.php"><div class="bar"><span>my-website/includes/header.php</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>&lt;?php
+// includes/header.php — ส่วนหัวที่ใช้ซ้ำทุกหน้า (ใช้ในบทที่ 7)
+// ก่อนเรียกไฟล์นี้ ให้กำหนดชื่อหน้า เช่น $pageTitle = &#x27;หน้าแรก&#x27;;
+$pageTitle = $pageTitle ?? &#x27;เว็บไซต์ของฉัน&#x27;;
+?&gt;
+&lt;!doctype html&gt;
+&lt;html lang=&quot;th&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;&lt;?= htmlspecialchars($pageTitle) ?&gt;&lt;/title&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;header&gt;
+  &lt;a href=&quot;index.php&quot;&gt;เว็บไซต์ของฉัน&lt;/a&gt;
+&lt;/header&gt;
+&lt;main&gt;</code></pre></div>
+  <div class="code" data-file="my-website/includes/footer.php"><div class="bar"><span>my-website/includes/footer.php</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>&lt;/main&gt;
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; &lt;?= date(&#x27;Y&#x27;) ?&gt; เว็บไซต์ของฉัน&lt;/p&gt;
+&lt;/footer&gt;
+&lt;script src=&quot;js/main.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div>
+  <p class="x-muted">ตัวอย่างการเรียกใช้ในบทที่ 7 (ยังไม่ต้องสร้างตอนนี้): ไฟล์ <code>index.php</code> ที่รวมส่วนหัวและส่วนท้ายเข้ามา</p>
+  <div class="code" data-file="my-website/index.php (บทที่ 7)"><div class="bar"><span>my-website/index.php (บทที่ 7)</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>&lt;?php
+$pageTitle = &#x27;หน้าแรก&#x27;;
+require_once &#x27;includes/header.php&#x27;;
+?&gt;
+&lt;h1&gt;ยินดีต้อนรับ&lt;/h1&gt;
+&lt;p id=&quot;greeting&quot;&gt;&lt;/p&gt;
+&lt;?php require_once &#x27;includes/footer.php&#x27;; ?&gt;</code></pre></div>
   <h3>ตั้งค่า Git ครั้งแรก (ทำครั้งเดียวต่อเครื่อง)</h3>
   <div class="code"><div class="bar"><span>โค้ด</span><span><button class="copy" type="button">คัดลอก</button></span></div><pre><code>git --version
 git config --global user.name &quot;ชื่อของคุณ&quot;
@@ -261,7 +344,7 @@ nothing added to commit but untracked files present (use "git add" to track)</pr
   <div class="x-term"><div class="x-term-bar"><i></i><i></i><i></i><span>Terminal</span></div><pre><b>$ git add .</b>
 <b>$ git commit -m "เริ่มโครงงาน: โครงสร้างโฟลเดอร์และหน้าแรก"</b>
 [main (root-commit) a820dc5] เริ่มโครงงาน: โครงสร้างโฟลเดอร์และหน้าแรก
- 6 files changed, 29 insertions(+)
+ 6 files changed, 82 insertions(+)
  create mode 100644 .gitignore
  create mode 100644 css/style.css
  create mode 100644 includes/footer.php

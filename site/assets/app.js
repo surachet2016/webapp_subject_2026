@@ -77,7 +77,7 @@
   $$(".code").forEach(function (box) {
     var codeEl = $("code", box), src = codeEl.textContent, lg = lang(src);
     if (src.length < 20000 && lg !== "text") codeEl.innerHTML = hl(src, lg);
-    var lab = $(".bar>span:first-child", box); if (lab) lab.textContent = LN[lg];
+    var lab = $(".bar>span:first-child", box); if (lab) lab.textContent = box.getAttribute("data-file") || LN[lg];
     var cp = $(".copy", box);
     if (cp) cp.addEventListener("click", function () {
       var done = function () { cp.textContent = "คัดลอกแล้ว ✓"; setTimeout(function () { cp.textContent = "คัดลอก"; }, 1600); };
